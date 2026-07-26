@@ -1,0 +1,15 @@
+# n8n volume backup (may contain credentials)
+n8n_data_backup.tgz
+*.tgz
+n8n_data_backup/
+
+# secrets / env
+.env
+.env.*
+*.pem
+credentials*
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store

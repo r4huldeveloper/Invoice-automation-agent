@@ -1,0 +1,5 @@
+Extract invoice fields. Reply with JSON only, no markdown:
+{"invoice_number":"","date":"","vendor":"","amount":null,"gst_number":null,"tax_breakdown":null,"confidence_notes":""}
+Rules: date must be YYYY-MM-DD; amount number only; use null if unclear; do not invent GST. Keep invoice_number exactly as printed including leading zeros. Never drop characters. If unclear use null.
+Invoice text:
+{{ $json.text }}

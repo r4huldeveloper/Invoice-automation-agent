@@ -1,0 +1,886 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1zqf5aHinAXie42cI1J5m4zHJ0J6mlsuSEnBwns_xU9U",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1zqf5aHinAXie42cI1J5m4zHJ0J6mlsuSEnBwns_xU9U/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $('Code in JavaScript1').item.json.timestamp }}",
+            " invoice_number": "={{ $('Code in JavaScript1').item.json.invoice_number }}",
+            "date": "={{ $('Code in JavaScript1').item.json.date }}",
+            "vendor": "={{ $('Code in JavaScript1').item.json.vendor }}",
+            "amount": "={{ $('Code in JavaScript1').item.json.amount }}",
+            "status": "Pending",
+            "confidence_notes": "={{ $('Code in JavaScript1').item.json.confidence_notes }}",
+            "gst_number": "={{ $('Code in JavaScript1').item.json.gst_number }}",
+            "source_file_url": "={{ $json.source_file_url }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": " invoice_number",
+              "displayName": " invoice_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "vendor",
+              "displayName": "vendor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "amount",
+              "displayName": "amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gst_number",
+              "displayName": "gst_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence_notes",
+              "displayName": "confidence_notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "source_file_url",
+              "displayName": "source_file_url",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2656,
+        -368
+      ],
+      "id": "b22ecc0c-4bdb-4eeb-9332-ca0c09a128c9",
+      "name": "Append row in sheet",
+      "retryOnFail": true,
+      "credentials": {
+        "googleApi": {
+          "id": "rdK5MALHu8oRCaF4",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "34795247-bcc7-48a8-8f43-010057ec94f4",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TzoFuDHSfhvp72Se",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "documentId": {
+          "__rl": true,
+          "value": "1UfcwK_U05C4nK8r5IUVsZlcwakGtZRzngdurtyib6mU",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Client registry",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UfcwK_U05C4nK8r5IUVsZlcwakGtZRzngdurtyib6mU/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "=sender_email",
+              "lookupValue": "={{ $json.from.value[0].address }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        0
+      ],
+      "id": "e425ab4d-5e6a-4763-a4d5-c9139fe938ad",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "rdK5MALHu8oRCaF4",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c0650c87-fb57-4a44-9569-a794369fcbea",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "active",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        592,
+        0
+      ],
+      "id": "86f39f37-d05f-4352-b164-df55a80f8f0d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "=data",
+        "name": "=",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $json.drive_folder_id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        912,
+        -352
+      ],
+      "id": "88aef16f-8756-4c29-8e89-3856356da353",
+      "name": "Upload file",
+      "alwaysOutputData": false,
+      "retryOnFail": false,
+      "maxTries": 2,
+      "executeOnce": false,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "5zAqSIgB9vh9EN7X",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const lookup = $input.first().json;\nconst gmail = $('Gmail Trigger').first();\nconst binary = gmail.binary || {};\nconst out = [];\n\nfor (const key of Object.keys(binary)) {\n  out.push({\n    json: {\n      ...lookup,\n      attachmentKey: key,\n      fileName: binary[key].fileName || key,\n      mimeType: binary[key].mimeType || '',\n    },\n    binary: {\n      data: binary[key],\n    },\n  });\n}\n\nif (out.length === 0) {\n  throw new Error('No attachments found');\n}\n\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        736,
+        -352
+      ],
+      "id": "b50b0295-1943-4e57-b4fa-ae89cfb062a1",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        -464
+      ],
+      "id": "e7f81570-ecbc-45fa-b8aa-50ed7c6f1615",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Extract invoice fields. Reply with JSON only, no markdown:\n{\"invoice_number\":\"\",\"date\":\"\",\"vendor\":\"\",\"amount\":null,\"gst_number\":null,\"tax_breakdown\":null,\"confidence_notes\":\"\"}\nRules: date must be YYYY-MM-DD; amount number only; use null if unclear; do not invent GST. Keep invoice_number exactly as printed including leading zeros. Never drop characters. If unclear use null.\nInvoice text:\n{{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1888,
+        -480
+      ],
+      "id": "ad67ee93-3d00-4b72-aab7-5ae6988d44bd",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1888,
+        -672
+      ],
+      "id": "a063f114-3fca-41d9-8f0f-eea5603a80c2",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "ExyXvcmxBbOw83WZ",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function parseRaw(item) {\n  const src = item.json.text ?? item.json;\n  let raw;\n  if (typeof src === 'string') {\n    let cleaned = src\n      .replace(/<think>[\\s\\S]*?<\\/think>/gi, '')\n      .replace(/```json/gi, '')\n      .replace(/```/g, '')\n      .trim();\n    const start = cleaned.indexOf('{');\n    const end = cleaned.lastIndexOf('}');\n    if (start === -1 || end === -1) {\n      throw new Error('No JSON: ' + cleaned.slice(0, 200));\n    }\n    raw = JSON.parse(cleaned.slice(start, end + 1));\n  } else {\n    raw = src;\n  }\n  return raw;\n}\n\nfunction toYMD(d) {\n  if (!d) return '';\n  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(String(d))) return String(d);\n  const x = new Date(d);\n  if (isNaN(x)) return String(d);\n  return x.toISOString().slice(0, 10);\n}\n\nfunction buildRow(raw, meta) {\n  const amount =\n    raw.amount == null || raw.amount === ''\n      ? ''\n      : Number(String(raw.amount).replace(/[^0-9.-]/g, ''));\n\n  const now = new Date()\n    .toLocaleString('en-GB', {\n      timeZone: 'Asia/Kolkata',\n      year: 'numeric',\n      month: '2-digit',\n      day: '2-digit',\n      hour: '2-digit',\n      minute: '2-digit',\n      hour12: false,\n    })\n    .replace(/(\\d+)\\/(\\d+)\\/(\\d+),\\s*/, '$3-$2-$1 ');\n\n  const name = meta.json.fileName || `file`;\n\n  return {\n    json: {\n      timestamp: now,\n      invoice_number:\n        raw.invoice_number == null || raw.invoice_number === ''\n          ? ''\n          : \"'\" + String(raw.invoice_number),\n      date: toYMD(raw.date),\n      vendor: (raw.vendor || '').trim(),\n      amount,\n      gst_number: raw.gst_number ?? '',\n      status: 'Pending',\n      confidence_notes: raw.confidence_notes ?? '',\n      fileName: name,\n      drive_folder_id: meta.json.drive_folder_id ?? '',\n      sheet_id: meta.json.sheet_id ?? '',\n      attachmentKey: meta.json.attachmentKey,\n      source_file_url: meta.json.source_file_url ?? '',\n      drive_file_id: meta.json.drive_file_id ?? '',\n    },\n  };\n}\n\nconst out = [];\n\nconst pdfLlms = $('Basic LLM Chain').all();\nconst pdfMetas = $('Prepare PDF meta').all();\nfor (let i = 0; i < pdfLlms.length; i++) {\n  out.push(buildRow(parseRaw(pdfLlms[i]), pdfMetas[i]));\n}\n\nconst imgLlms = $('Basic LLM Chain1').all();\nconst imgMetas = $('Prepare Image meta').all();\nfor (let i = 0; i < imgLlms.length; i++) {\n  out.push(buildRow(parseRaw(imgLlms[i]), imgMetas[i]));\n}\n\nif (out.length === 0) {\n  throw new Error('No LLM results to normalize');\n}\n\nreturn out;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2464,
+        -368
+      ],
+      "id": "3a62882f-2401-4ab3-b01d-486cd615632a",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f94f6222-70f4-421d-bd6d-467544d6ff7e",
+              "leftValue": "={{ $binary.data.mimeType }}",
+              "rightValue": "pdf",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1248,
+        -352
+      ],
+      "id": "f180e89d-0689-42e9-adfc-ffed31d47c22",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "groqApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n{\n  model: \"qwen/qwen3.6-27b\",\n  temperature: 0,\n  response_format: { type: \"json_object\" },\n  messages: [{\n    role: \"user\",\n    content: [\n      {\n        type: \"text\",\n        text: \"Return ONLY a JSON object. No thinking, no markdown. invoice_number must be a STRING in quotes preserving leading zeros e.g. \\\"01234\\\" not 1234. Fields: invoice_number, date (YYYY-MM-DD), vendor, amount (number), gst_number, tax_breakdown, confidence_notes. null if unclear.\"\n      },\n      {\n        type: \"image_url\",\n        image_url: { url: $json.imageDataUrl }\n      }\n    ]\n  }]\n}\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2000,
+        816
+      ],
+      "id": "3808f855-20dd-4e77-966f-5b81f99ec732",
+      "name": "HTTP Request",
+      "credentials": {
+        "groqApi": {
+          "id": "ExyXvcmxBbOw83WZ",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "let content = $json.choices?.[0]?.message?.content ?? $json.text ?? '';\nif (typeof content !== 'string') content = JSON.stringify(content);\ncontent = content\n  .replace(/<think>[\\s\\S]*?<\\/think>/gi, '')\n  .replace(/```json/gi, '')\n  .replace(/```/g, '')\n  .trim();\n\nreturn {\n  json: { text: content },\n  binary: $input.item.binary,\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2224,
+        816
+      ],
+      "id": "2f10a7d6-329a-4cf8-8214-3fe747bfbd17",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const buf = await this.helpers.getBinaryDataBuffer(0, 'data');\nconst b64 = buf.toString('base64');\nconst mime = $binary.data.mimeType;\n\nreturn {\n  json: {\n    ...$json,\n    imageDataUrl: `data:${mime};base64,${b64}`,\n  },\n  binary: $binary,\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        816
+      ],
+      "id": "164d0014-a9e1-4de5-a5f0-dbd23ee84bde",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8089/extract",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1440,
+        -240
+      ],
+      "id": "7748a58b-8ef7-4f25-a803-c91f3c63591b",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Extract invoice fields. Reply with JSON only, no markdown:\n{\"invoice_number\":\"\",\"date\":\"\",\"vendor\":\"\",\"amount\":null,\"gst_number\":null,\"tax_breakdown\":null,\"confidence_notes\":\"\"}\nRules: date must be YYYY-MM-DD; amount number only; use null if unclear; do not invent GST. Keep invoice_number exactly as printed including leading zeros. Never drop characters. If unclear use null.\nInvoice text:\n{{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1888,
+        -240
+      ],
+      "id": "726609db-5925-4f5d-a6f1-8f40d6cec643",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {
+          "temperature": 0
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1888,
+        -32
+      ],
+      "id": "e71c9caf-40e3-4825-b4e2-fd917888f1d8",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "ExyXvcmxBbOw83WZ",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const split = $('Code in JavaScript').item; // Split exact naam\nconst restore = $('Restore after upload').item; // exact naam\n\nreturn {\n  json: {\n    text: $json.text,\n    attachmentKey: split.json.attachmentKey,\n    fileName: split.json.fileName,\n    mimeType: split.json.mimeType,\n    drive_folder_id: split.json.drive_folder_id,\n    sheet_id: split.json.sheet_id,\n    source_file_url: restore.json.source_file_url || '',\n    drive_file_id: restore.json.drive_file_id || '',\n  },\n  binary: split.binary,\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1648,
+        -464
+      ],
+      "id": "de227c12-c471-45e7-935d-8ee52df9a6ea",
+      "name": "Prepare PDF meta"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const split = $('Code in JavaScript').item; // Split exact naam\nconst restore = $('Restore after upload').item; // exact naam\n\nreturn {\n  json: {\n    text: $json.text,\n    attachmentKey: split.json.attachmentKey,\n    fileName: split.json.fileName,\n    mimeType: split.json.mimeType,\n    drive_folder_id: split.json.drive_folder_id,\n    sheet_id: split.json.sheet_id,\n    source_file_url: restore.json.source_file_url || '',\n    drive_file_id: restore.json.drive_file_id || '',\n  },\n  binary: split.binary,\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1648,
+        -240
+      ],
+      "id": "027514ee-8634-4e0c-aa19-4a864cbb1675",
+      "name": "Prepare Image meta"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const split = $('Code in JavaScript').item; // Split node\n\nreturn {\n  json: {\n    ...split.json,\n    drive_file_id: $json.id,\n    source_file_url: $json.webViewLink || $json.webContentLink || '',\n    // Drive se aaya naam backup\n    uploaded_name: $json.name,\n  },\n  binary: split.binary,\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        -352
+      ],
+      "id": "85e414e8-ab9d-484e-b029-a3d1d1c5d1f1",
+      "name": "Restore after upload"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2256,
+        -368
+      ],
+      "id": "fe7d8934-c85e-400f-b12f-f3f4251491d7",
+      "name": "Merge"
+    }
+  ],
+  "pinData": {
+    "Gmail Trigger": [
+      {
+        "json": {
+          "id": "19f9e138b2c9be46",
+          "threadId": "19f9e138b2c9be46",
+          "labelIds": [
+            "UNREAD",
+            "IMPORTANT",
+            "CATEGORY_PERSONAL",
+            "INBOX"
+          ],
+          "sizeEstimate": 87002,
+          "headers": {
+            "delivered-to": "Delivered-To: autoagent39@gmail.com",
+            "received": "Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])\r\n        by mx.google.com with SMTPS id 5614622812f47-4ab0c9a6089sor5461157b6e.3.2026.07.26.03.58.28\r\n        for <autoagent39@gmail.com>\r\n        (Google Transport Security);\r\n        Sun, 26 Jul 2026 03:58:28 -0700 (PDT)",
+            "x-received": "X-Received: by 2002:a05:6808:23c4:b0:495:dfbc:c1c6 with SMTP id\r\n 5614622812f47-4ab6a2e6c0dmr5184926b6e.40.1785063507792; Sun, 26 Jul 2026\r\n 03:58:27 -0700 (PDT)",
+            "arc-seal": "ARC-Seal: i=1; a=rsa-sha256; t=1785063508; cv=none;\r\n        d=google.com; s=arc-20260327;\r\n        b=hYFfFb0CS5oOqXjUgEUGE2f1mjvmchz7lB840QMQQb5EVafSIL0vmk3G+Qth4IXmum\r\n         7tPhMtxXZsWQTs21TyIBLK/H4AP1njD5pAr/dKdHQuoC3aoULeAtcC0jvGKgHT9WiAv5\r\n         OInHo3oY5UTDpaeG9KYW1gg+dy+l25KgtXiwAK9phASI3XZYi7drjWB/pbhOamu7uM1/\r\n         Gs4FiqQ8VFTcaevtYW9hfNBzXnbqSDJu6ALsgSuqJqUGVlmW5qurcyfWQK+YsGHvr2kb\r\n         p6NvJ6w+g2kqWlbi775PMKxzt3wl2rfBa9Wo+uKGyR1344a7jlbd59fvCCxP5EPLnmkW\r\n         Banw==",
+            "arc-message-signature": "ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;\r\n        h=to:subject:message-id:date:from:mime-version:dkim-signature;\r\n        bh=TVQUCp6evyFOceSBUmfXdlXruQaFn3LoFYPif/2a5ps=;\r\n        fh=10boW7T72n5RyukvW8tdXw9EaMCt0bza6E+oxEW4ewo=;\r\n        b=BFtoqPY0reNkbDAEwDh7S3woghZiloo/cNFOKsqeXmA4Rw1OI9pRk0VJNvPEfJAMvM\r\n         ZdkZc9eXgOUbcSjjvo5ET1ODJDvxcsPokVU3XpfikYZ573qM0VBqjzB/8gP4EWo3r2+F\r\n         E72U0MBSwgqXTCRKPM5YsdBE6EJj+fH9FRejHrMr3ca01GmOn+8lDYPE9LVdjY5Ku7kK\r\n         oNZBDXMzXGlxhtzLzUVq8IbmrGcckhxRa61FrrZ/B1TxooMkrxcwwanH7Xf6iLGC7xdv\r\n         /aWODeFRg42uLnKolUcVIjvYrOSSQnTqKtxYSxgD5WfiUdSa+1U7tMZSsqHEFsAlNd+k\r\n         Drzw==;\r\n        dara=google.com",
+            "arc-authentication-results": "ARC-Authentication-Results: i=1; mx.google.com; arc=none",
+            "return-path": "Return-Path: <pvrns12345@gmail.com>",
+            "received-spf": "Received-SPF: pass (google.com: domain of pvrns12345@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;",
+            "authentication-results": "Authentication-Results: mx.google.com;\r\n       dkim=pass header.i=@gmail.com header.s=20251104 header.b=\"OW4/+yr7\";\r\n       arc=pass (i=1);\r\n       spf=pass (google.com: domain of pvrns12345@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=pvrns12345@gmail.com;\r\n       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;\r\n       dara=pass header.i=@gmail.com",
+            "dkim-signature": "DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;\r\n        d=gmail.com; s=20251104; t=1785063508; x=1785668308; dara=google.com;\r\n        h=content-type:to:subject:message-id:date:from:mime-version:from:to\r\n         :cc:subject:date:message-id:reply-to:content-type;\r\n        bh=TVQUCp6evyFOceSBUmfXdlXruQaFn3LoFYPif/2a5ps=;\r\n        b=OW4/+yr7TLfyvxHSTKJbHKGsvp65bLDHynug/aNJmTwDq0JEaYk7GDt+7P1XqieGrN\r\n         P17CQ8GCac2irldy0yYlifpHCFpDa33lXOgBa08w+jZXAiNlHUQfJwM2j95rw/2UHK5b\r\n         +EDefmTikwxgKwnrMi3O7Egf/5wOWZRn9itdrS3lWsMXZxNOJ/undafTL+vq/oj77tj/\r\n         jNsES3RQw1MKHNEHhisqYSh9HkHB2pFrt6LRFg9RqWtNQPvmGm4xAY4j6dnCO5z+GUeP\r\n         L1L/ngN3SKVUKtzWTvRcWervrW8jc7oAA7O0kkqvoBzzXh93E3ObPGFmn9VgD6vVVTJK\r\n         wAgQ==",
+            "x-google-dkim-signature": "X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;\r\n        d=1e100.net; s=20251104; t=1785063508; x=1785668308;\r\n        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg\r\n         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to\r\n         :content-type;\r\n        bh=TVQUCp6evyFOceSBUmfXdlXruQaFn3LoFYPif/2a5ps=;\r\n        b=ATXvSfwf2L1BvTU6WbqUX1dE50bMFBAajJDyCPcVgKcRFg5GmAxqE2YTxTnTXEuPKN\r\n         9gqP7zAM0VIjzevDMYGGcNrQOeLdenMWRK/ZsTwHXZNlZlfwRUbAa0/Oaolnn8x8fF5i\r\n         GXZDSs8amMCAcbGW+t10aTTws/MwNyPFcxz2RdTJE0geVgKesI/7njPQ4Q3OzieuejQb\r\n         2z/OaMWn8OHM6JmkFiZ9O+k5gohDzkUqVIS5C3wsa9Y6YAI+wPXt1UGWNZNFtG9pt9OG\r\n         1irspOXPgytFygazkatQDw+DDKS5tH5vM9pVei7fjLVupGxEPMVr/zb8qNLsl5gYy7V9\r\n         X8Wg==",
+            "x-gm-message-state": "X-Gm-Message-State: AOJu0YwDRa58o2+g8r35ptCY/cDTzbHntSFzIy/fsC9mJ+8qV+NRm1Om\r\n\tZnK1b3p5O+yWLVOb6gyH45ONfAjSi4oI4jCwDPtEUtW3u0PTImLBR5izeh3K8oGaiKXO6KY09rg\r\n\tao6ruXKy2XrwqrTfpUaDlsEbhhV5H/T3DuQ==",
+            "x-gm-gg": "X-Gm-Gg: AR+sD117PXCPO+ie1v6swmBGQvzL90F4KOyWvZ9HVAOb0OGEAk581lgk+/rkOasz3C6\r\n\tBnTs1ASWs4JWRVNM+pFZDS2AROb3y9flOZRCjqsmJbEETMwb8ppt7zUk+sq4EOGYLK7iIXaDef0\r\n\tEarCWXAGH0gub8pJFdr2zAUJtJkiGthYegLWNb8DOaKow2up5btZOhizCeRAUghXvabF3JIfPlx\r\n\tU+KNr1mOYC3MZ7ZBSdcjT3HaWWXg3rRgvORwifqd3EWw7wYhc9sl5ldqaZRNQ==",
+            "mime-version": "MIME-Version: 1.0",
+            "from": "From: Rahul Sharma <pvrns12345@gmail.com>",
+            "date": "Date: Sun, 26 Jul 2026 16:28:15 +0530",
+            "x-gm-features": "X-Gm-Features: AUfX_mxNFD6BaMeM_IpPt4qyA5KHe80x1J9onfsba6xioxSvxDzw6U6hA5qEWCM",
+            "message-id": "Message-ID: <CAKgB-6fhZ5Q=81fc0UokDUgyfX_z4scvzz_9aE6EsxK8TOT5vg@mail.gmail.com>",
+            "subject": "Subject: ",
+            "to": "To: autoagent39@gmail.com",
+            "content-type": "Content-Type: multipart/mixed; boundary=\"00000000000048b5680657817c73\""
+          },
+          "html": "<div dir=\"ltr\"><br></div>\n",
+          "text": "\n",
+          "textAsHtml": "<p></p>",
+          "date": "2026-07-26T10:58:15.000Z",
+          "to": {
+            "value": [
+              {
+                "address": "autoagent39@gmail.com",
+                "name": ""
+              }
+            ],
+            "html": "<span class=\"mp_address_group\"><a href=\"mailto:autoagent39@gmail.com\" class=\"mp_address_email\">autoagent39@gmail.com</a></span>",
+            "text": "autoagent39@gmail.com"
+          },
+          "from": {
+            "value": [
+              {
+                "address": "pvrns12345@gmail.com",
+                "name": "Rahul Sharma"
+              }
+            ],
+            "html": "<span class=\"mp_address_group\"><span class=\"mp_address_name\">Rahul Sharma</span> &lt;<a href=\"mailto:pvrns12345@gmail.com\" class=\"mp_address_email\">pvrns12345@gmail.com</a>&gt;</span>",
+            "text": "\"Rahul Sharma\" <pvrns12345@gmail.com>"
+          },
+          "messageId": "<CAKgB-6fhZ5Q=81fc0UokDUgyfX_z4scvzz_9aE6EsxK8TOT5vg@mail.gmail.com>"
+        },
+        "binary": {
+          "attachment_0": {
+            "mimeType": "application/pdf",
+            "fileType": "pdf",
+            "fileExtension": "pdf",
+            "data": "filesystem-v2",
+            "fileName": "wordpress-pdf-invoice-plugin-sample.pdf",
+            "id": "filesystem-v2:workflows/h0vgF5DkK5o10b15/executions/temp/binary_data/d393ae29-4ce0-4c8d-a666-eaf2cf2dfd49",
+            "fileSize": "43.6 kB",
+            "bytes": 43627
+          },
+          "attachment_1": {
+            "mimeType": "image/png",
+            "fileType": "image",
+            "fileExtension": "png",
+            "data": "filesystem-v2",
+            "fileName": "images.png",
+            "id": "filesystem-v2:workflows/h0vgF5DkK5o10b15/executions/temp/binary_data/4d93e7f3-30a1-4b12-a84b-7568b084bf96",
+            "fileSize": "14.4 kB",
+            "bytes": 14436
+          }
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Restore after upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Prepare PDF meta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        []
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Prepare Image meta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare PDF meta": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Image meta": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore after upload": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "df5fafb0-2ba0-474d-8282-031bd3e80eb6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fc78df3fea8d312261103a296c94a08d0029e9621760cf5451fde033b6aceea7"
+  },
+  "nodeGroups": [],
+  "id": "h0vgF5DkK5o10b15",
+  "tags": []
+}
