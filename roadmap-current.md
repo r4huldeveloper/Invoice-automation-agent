@@ -39,7 +39,7 @@ Identify client (match sender → client mapping table)
 Backup raw file → Google Drive (client's folder)
       │
       ▼
-Extract text (Tesseract for images / PyMuPDF for text-PDFs)
+Extract text (Paddle ocr for images / n8n internal extract text tool for text-PDFs)
       │
       ▼
 Structure via Groq (raw text → clean JSON: invoice#, date, vendor, amount, GST)
@@ -81,10 +81,10 @@ End of day: Batch summary → Telegram → client confirms/rejects
 
 ### Phase 2 — Confirmation & monitoring
 
-- [ ] Build Telegram bot (BotFather, free)
-- [ ] Add daily batch summary trigger (e.g. 6 PM cron in n8n) — sends count + total + link to Sheet
-- [ ] Add exception flagging — if Groq confidence is low or fields missing, flag that row specifically for review instead of batch-approving
-- [ ] Add failure alerting — any pipeline step fails → Telegram alert to you (not the client)
+- [x] Build Telegram bot (BotFather, free)
+- [x] Add daily batch summary trigger (e.g. 6 PM cron in n8n) — sends count + total + link to Sheet
+- [x] Add exception flagging — if Groq confidence is low or fields missing, flag that row specifically for review instead of batch-approving
+- [x] Add failure alerting — any pipeline step fails → Telegram alert to you (not the client)
 - [ ] Review n8n's built-in execution log weekly — track success/fail rate
 
 
@@ -328,7 +328,7 @@ Client Sheets and Drive folders hold real financial data — GST numbers, vendor
 
 Right now this system exists only in your head and this roadmap. One small habit closes that:
 
-- [ ] Keep a short `README.md` alongside the GitHub-backed workflow JSON (Section 10) — plain language: what each n8n node does, where credentials live, how to onboard/offboard a client, what to check first when something breaks. Half a page is enough. This matters less for "what if you disappear" and more for practical reality — you will forget exact steps after a few months away from a piece of this, and it saves future-you real time.
+- [x] Keep a short `README.md` alongside the GitHub-backed workflow JSON (Section 10) — plain language: what each n8n node does, where credentials live, how to onboard/offboard a client, what to check first when something breaks. Half a page is enough. This matters less for "what if you disappear" and more for practical reality — you will forget exact steps after a few months away from a piece of this, and it saves future-you real time.
 
 ---
 
